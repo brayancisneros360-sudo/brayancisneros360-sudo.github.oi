@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Vida Saludable - COBAEV 46</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <script>
+    function entrar(){
+        document.getElementById("portada-inicio").style.display = "none";
+        document.getElementById("contenido-principal").style.display = "block";
+    }
+
+    function abrirPestana(evt, nombrePestana) {
+        var contenidos = document.getElementsByClassName("tab-content");
+        for (var i = 0; i < contenidos.length; i++) {
+            contenidos[i].style.display = "none";
+        }
+        var botones = document.getElementsByClassName("tab-btn");
+        for (var i = 0; i < botones.length; i++) {
+            botones[i].className = botones[i].className.replace(" active", "");
+        }
+        document.getElementById(nombrePestana).style.display = "block";
+        evt.currentTarget.className += " active";
+    }
+    </script>
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; margin: 0; background: #edf2f7; color: #333; }
+
+        /* PORTADA CON IMAGEN DE FONDO COMPLETA (PANTALLA ENTERA) */
+        .portada-wrapper {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                              url('descarga/WhatsApp Image 2026-07-07 at 4.57.48 PM.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Caja de texto transparente/elegante sobre el fondo de la portada */
+        .portada-contenido {
+            background: rgba(255, 255, 255, 0.92);
+            max-width: 800px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: subirBurbuja 0.8s ease-out forwards;
+        }
+
+        .portada-contenido h1, .portada-contenido h2 { color: #2980b9; margin-top: 10px; }
+        .portada-contenido ul { text-align: left; display: inline-block; padding-left: 20px; }
+
+        .btn-entrar {
+            background: #3498db; color: white; padding: 15px 40px; font-size: 18px; 
+            font-weight: bold; border: none; border-radius: 25px; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4); transition: 0.3s;
+            margin-top: 20px;
+        }
+        .btn-entrar:hover { background: #2980b9; transform: scale(1.05); }
+
+        /* CONTENIDO PRINCIPAL */
+        #contenido-principal { display: none; }
+
+        header { background: linear-gradient(135deg, #3498db, #6dd5fa); color: white; text-align: center; padding: 40px 20px; }
+        .container { max-width: 1100px; margin: auto; padding: 20px; }
+
+        /* ANIMACIÓN PARA LAS BURBUJAS */
+        @keyframes subirBurbuja {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .burbuja-animada {
+            background: white; border-radius: 20px; padding: 40px; margin: 30px auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            /* Se aplica la animación suave al cargar */
+            animation: subirBurbuja 0.6s ease-out forwards; 
+        }
+
+        h2 { color: #3498db; border-bottom: 2px solid #edf2f7; padding-bottom: 12px; }
+
+        /* Tablas */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+
+        /* Pestañas */
+        .tabs-menu { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .tab-btn { background: #e2e8f0; border: none; padding: 10px 20px; border-radius: 12px; cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 500; transition: 0.2s; }
+        .tab-btn:hover { background: #cbd5e1; }
+        .tab-btn.active { background: #3498db; color: white; }
+        .tab-content { display: none; }
+
+        footer { text-align: center; padding: 25px; background: #3498db; color: white; margin-top: 40px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <!-- PORTADA CON FONDO COMPLETO -->
+    <div id="portada-inicio" class="portada-wrapper">
+        <div class="portada-contenido">
+            <h1>Colegio de Bachilleres del Estado de Veracruz</h1>
+            <h2>Plantel 46</h2>
+            
+            <h3>Docentes involucrados:</h3>
+            <ul>
+                <li>Temas Selectos de Matemáticas I: Ing. María del Carmen Gallegos Ríos</li>
+                <li>Reacciones Químicas: Conservación de la Materia: Ing. Edith Avendaño Hernández</li>
+                <li>Taller de Cultura Digital I: M.A.O. Aurora Elena Tinoco Sánchez</li>
+                <li>Pensamiento Literario: Lic. Araceli Cabrera Rendón</li>
+                <li>Espacio y Sociedad: Biol. Aurelio Remigio Enríquez Lucio</li>
+                <li>Ciencias Sociales II: Lic. Gloria Bautista Ramos</li>
+                <li>Conciencia Histórica I: Perspectivas del México Antiguo: Lic. Luz Adriana Ramírez Ramírez</li>
+                <li>Inglés IV: Lic. Marisol Majín Martínez</li>
+                <li>Capacitación de Informática (Algoritmos y Programación): Lic. Karina Avilés Portillo</li>
+                <li>Programación Web</li>
+                <li>Ámbitos de Formación Socioemocional</li>
+                <li>Actividades Artísticas y Culturales: Lic. Alejandra Vázquez Méndez</li>
+                <li>Actividades Físicas y Deportivas: Profr. Alejandro Campos Hernández</li>
+                <li>Práctica y Colaboración Ciudadana: Lic. Adriana Fabiola Peña Nájera</li>
+            </ul>
+
+            <h3>Integrantes del equipo:</h3>
+            <ul>
+                <li>Alejandra Ramírez Gil, Camila Estefania Vera Rodriguez, Edgar Daniel López Lomelí, Eduardo Uriel López Flores, Julissa Luna Noche, William de Jesús Marcelino Zorrilla</li>
+            </ul>
+
+            <p><strong>Fecha:</strong> 20 de marzo del 2026 &nbsp;&nbsp; <strong>Grupo:</strong> 401</p>
+            <button class="btn-entrar" onclick="entrar()">Entrar al Proyecto</button>
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div id="contenido-principal">
+        <header>
+            <h1>🌍 Medio Ambiente</h1>
+            <p>“Participo, vivo saludable y soy feliz”</p>
+        </header>
+
+        <div class="container">
+            
+            <div class="burbuja-animada">
+                <h2>Bienvenido al proyecto</h2>
+                <p>Navega por la página y utiliza las pestañas de abajo para ver las evidencias de cada asignatura.</p>
+            </div>
+
+            <!-- AUDIOS -->
+            <div class="burbuja-animada">
+                <h2 style="text-align: center; margin-bottom: 20px;">🎙️ Entrevistas y Audios</h2>
+                <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+                    <audio controls>
+                        <source src="audios/WhatsApp Audio 2026-07-07 at 4.22.18 PM.aac" type="audio/aac">
+                        Tu navegador no soporta el audio.
+                    </audio>
+                    <audio controls>
+                        <source src="audios/WhatsApp Audio 2026-07-07 at 4.19.35 PM.aac" type="audio/aac">
+                        Tu navegador no soporta el audio.
+                    </audio>
+                </div>
+            </div>
+
+            <!-- CARTELES -->
+            <div class="burbuja-animada">
+                <h2 style="text-align:center;">📌 Carteles realizados por el grupo 401</h2>
+                <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+                    <img src="descarga/WhatsApp Image 2026-07-07 at 2.50.20 PM (1).jpeg" alt="Cartel 1" width="300" style="border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.05);">
+                    <img src="descarga/WhatsApp Image 2026-07-07 at 2.59.44 PM (1).jpeg" alt="Cartel 2" width="300" style="border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.05);">
+                    <img src="descarga/WhatsApp Image 2026-07-07 at 2.50.20 PM.jpeg" alt="Cartel 3" width="300" style="border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.05);">
+                </div>
+            </div>
+
+            <!-- CONTENIDO ECOLÓGICO -->
+            <div class="burbuja-animada">
+                <h2>Los ecosistemas y su biodiversidad</h2>
+                <p>Un ecosistema es una unidad formada por seres vivos (plantas, animales, microorganismos) y el medio físico donde interactúan. Se dividen en terrestres, acuáticos y mixtos, y cada uno alberga una gran variedad de vida conocida como biodiversidad.</p>
+
+                <h2>El impacto de la actividad humana</h2>
+                <p>El crecimiento urbano, la industria y la agricultura intensiva han modificado el entorno de manera drástica. La liberación de gases de efecto invernadero calienta el planeta, mientras que los residuos, especialmente el plástico, contaminan océanos y suelos durante cientos de años.</p>
+
+                <h2>El cambio climático: causas y efectos</h2>
+                <p>El cambio climático no es solo un aumento de temperatura; implica alteraciones en los patrones de lluvia, derretimiento de glaciares y aumento del nivel del mar. Esto provoca fenómenos naturales más fuertes y frecuentes, como huracanes o sequías prolongadas.</p>
+
+                <h2>Recursos naturales: renovables y no renovables</h2>
+                <p>Los recursos se clasifican según su capacidad de regeneración. Los renovables, como la luz solar, el viento o la madera, pueden recuperarse si se usan con responsabilidad. Los no renovables, como el petróleo, el gas o los minerales, existen en cantidades limitedas.</p>
+
+                <h2>Conservación y desarrollo sostenible</h2>
+                <p>El desarrollo sostenible busca satisfacer nuestras necesidades actuales sin poner en riesgo el futuro de las próximas generaciones. Esto implica crear leyes de protección ambiental, crear reservas naturales y cambiar nuestros modelos de consumo.</p>
+
+                <h2>Educación ambiental: herramienta de cambio</h2>
+                <p>La mejor forma de proteger el planeta es conociéndolo y valorándolo. La educación ambiental nos enseña a entender las consecuencias de nuestros actos y a tomar decisiones responsables.</p>
+            </div>
+
+            <!-- ESTRATEGIAS -->
+            <div class="burbuja-animada">
+                <h2>Estrategias para proteger el entorno</h2>
+                <ul>
+                    <li>🔄 Aplicar las 3 R: Reducir, Reutilizar y Reciclar</li>
+                    <li>⚡ Usar fuentes de energía renovable (solar, eólica, hidráulica)</li>
+                    <li>🌿 Respetar las áreas naturales protegidas</li>
+                    <li>🚫 Evitar el uso de productos tóxicos o muy contaminantes</li>
+                    <li>🌾 Consumir productos locales y de temporada</li>
+                    <li>🌳 Reforestar y restaurar zonas dañadas</li>
+                    <li>💧 Tratar y reutilizar el agua cuando sea posible</li>
+                    <li>📚 Compartir información y educar sobre el cuidado ambiental</li>
+                    <li>🛒 Evitar el consumo impulsivo y el uso excesivo de empaques</li>
+                    <li>🤝 Apoyar proyectos y leyes que protejan la biodiversidad</li>
+                </ul>
+            </div>
+
+            <!-- GALERÍA NATURALEZA -->
+            <div class="burbuja-animada">
+                <h2 style="text-align:center;">🌿 La Naturaleza 🌿</h2>
+                <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+                    <img src="descarga/WhatsApp Image 2026-07-07 at 3.46.03 PM (1).jpeg" alt="Imagen 1" width="300" style="border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.05);">
+                    <img src="descarga/WhatsApp Image 2026-07-07 at 3.46.03 PM (2).jpeg" alt="Imagen 2" width="300" style="border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.05);">
+                    <img src="descarga/WhatsApp Image 2026-07-07 at 3.46.03 PM.jpeg" alt="Imagen 3" width="300" style="border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.05);">
+                </div>
+            </div>
+
+            <!-- TABLAS DE ALIMENTACIÓN -->
+            <div class="burbuja-animada">
+                <h2>🥗 Tablas de Alimentación Saludable</h2>
+                
+                <h3>Tabla 1. Frutas y verduras</h3>
+                <table style="margin-bottom:30px;">
+                    <thead>
+                        <tr style="background:#3498db; color:white;">
+                            <th>Alimento</th>
+                            <th>Beneficio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Manzana</td><td>Rica en fibra y vitaminas.</td></tr>
+                        <tr><td>Plátano</td><td>Aporta energía y potasio.</td></tr>
+                        <tr><td>Zanahoria</td><td>Favorece la salud visual.</td></tr>
+                        <tr><td>Espinaca</td><td>Contiene hierro y calcio.</td></tr>
+                        <tr><td>Naranja</td><td>Fuente de vitamina C.</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🥩 Tabla 2. Proteínas saludables</h3>
+                <table style="margin-bottom:30px;">
+                    <thead>
+                        <tr style="background:#3498db; color:white;">
+                            <th>Alimento</th>
+                            <th>Beneficio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Pollo</td><td>Proteína baja en grasa.</td></tr>
+                        <tr><td>Pescado</td><td>Rico en omega-3.</td></tr>
+                        <tr><td>Huevo</td><td>Contiene proteínas y vitaminas.</td></tr>
+                        <tr><td>Frijoles</td><td>Fuente de proteína vegetal.</td></tr>
+                        <tr><td>Lentejas</td><td>Aportan hierro y fibra.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ENLACE COBAEV -->
+            <div class="burbuja-animada" style="text-align:center; max-width:700px;">
+                <h2>🏫 COBAEV 46 - Página Oficial</h2>
+                <button onclick="window.open('https://cobaev46weee.blogspot.com/','_blank')"
+                style="background:#3498db; color:white; padding:15px 35px; font-size:18px; border:none; border-radius:10px; cursor:pointer;">
+                    🌐 Ir a la página oficial
+                </button>
+            </div>
+
+            <!-- CAROUSEL DE IMÁGENES -->
+            <div class="burbuja-animada" style="overflow-x: auto;">
+                <div style="display: flex; flex-direction: row; justify-content: center; gap: 20px; min-width: max-content;">
+                    <img src="descarga/WhatsApp Image 2026-07-07 at 2.59.31 PM (1).jpeg" alt="Imagen 1" width="300" style="border-radius:12px;">
+                    <img src="descarga/WhatsApp Image 2026-07-07 at 2.59.31 PM (2).jpeg" alt="Imagen 2" width="300" style="border-radius:12px;">
+                    <img src="descarga/WhatsApp Image 2026-07-07 at 2.59.31 PM (3).jpeg" alt="Imagen 3" width="300" style="border-radius:12px;">
+                </div>
+            </div>
+
+            <!-- SISTEMA DE PESTAÑAS (TABS) -->
+            <div class="burbuja-animada">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <h2>Proyecto Vida Saludable</h2>
+                    <h3>Grupo 401 - COBAEV 46</h3>
+                </div>
+
+               <div class="container">
+            
+            <!-- MENÚ DE BOTONES -->
+            <div class="tabs-menu">
+                <button class="tab-btn active" onclick="abrirPestana(event, 'literario')">Pensamiento Literario</button>
+                <button class="tab-btn" onclick="abrirPestana(event, 'sociedad')">Espacio y Sociedad</button>
+                <button class="tab-btn" onclick="abrirPestana(event, 'web')">Programación Web</button>
+                <button class="tab-btn" onclick="abrirPestana(event, 'english')">English IV</button>
+                <button class="tab-btn" onclick="abrirPestana(event, 'quimica')">Reacciones Químicas</button>
+                <button class="tab-btn" onclick="abrirPestana(event, 'digital')">Cultura Digital</button>
+                <button class="tab-btn" onclick="abrirPestana(event, 'sociales')">Ciencias Sociales III</button>
+                <button class="tab-btn" onclick="abrirPestana(event, 'actividades')">Capítulo 2: Actividades</button>
+                <button class="tab-btn" onclick="abrirPestana(event, 'podcast1')">🎙️ Podcast 1</button>
+                <button class="tab-btn" onclick="abrirPestana(event, 'podcast2')">🎙️ Podcast 2</button>
+                <button class="tab-btn" onclick="abrirPestana(event, 'conclusion')">Conclusión</button>
+            </div>
+
+            <!-- BLOQUE DE CONTENIDOS -->
+            <div class="card-container">
+                
+                <!-- Burbuja 1 -->
+                <div id="literario" class="tab-content" style="display: block;">
+                    <h2>Pensamiento Literario</h2>
+                    <p>Aprendimos sobre los poemas y cómo están formados por versos, estrofas y rimas. También vimos que la literatura y el arte sirven para expresar emociones e ideas.</p>
+                    <p>Nuestro proyecto fue diseñar una camisa donde plasmamos nuestra creatividad. Comprendimos que el arte ayuda al bienestar emocional, permitiendo expresar sentimientos y disminuir el estrés.</p>
+                <div style="text-align:center; margin-top:20px;">
+                            <img src="descarga/WhatsApp Image 2026-07-07 at 2.45.21 PM.jpeg" alt="Imagen Camisa" width="500" style="border-radius:12px; max-width:100%;">
+                        </div>
+</div>
+
+                <!-- Burbuja 2 -->
+                <div id="sociedad" class="tab-content">
+                    <h2>Espacio y Sociedad</h2>
+                    <p>Realizamos un proyecto de investigación para elaborar un plano de zonas de riesgo de nuestra escuela. Recorrimos distintas áreas del plantel para identificar posibles peligros y proponer acciones de prevención.</p>
+                </div>
+
+                <!-- Burbuja 3 -->
+                <div id="web" class="tab-content">
+                    <h2>Programación Web</h2>
+                    <p>Aprendimos a utilizar HTML para desarrollar páginas web. Como proyecto final elaboramos un sitio sobre vida saludable, con consejos, recomendaciones y recursos para el cuidado de la salud física y mental.</p>
+                    <p>También utilizamos Inteligencia Artificial para mejorar el contenido y la experiencia del usuario. Finalmente, la página será publicada en un hosting e incluirá evidencias del PEC y recursos multimedia, como este podcast.</p>
+                </div>
+
+                <!-- Burbuja 4 -->
+                <div id="english" class="tab-content">
+                    <h2>English IV</h2>
+                    <p>We studied the simple present, the first conditional, the second conditional, and adverbs such as <b>yet, already, just, recently, lately, ever</b> and <b>never</b>.</p>
+                    <p>We also classified regular and irregular verbs and wrote texts about healthy habits using the first conditional.</p>
+                    <p>Example:<br><strong>If I study hard, I will pass my exams.</strong></p>
+                    <p>Healthy habits include avoiding junk food, sleeping well and staying active.</p>
+                </div>
+
+                <!-- Burbuja 5 -->
+                <div id="quimica" class="tab-content">
+                    <h2>Reacciones Químicas</h2>
+                    <p>Aprendimos que la velocidad de las reacciones químicas depende de factores como la temperatura, la concentración y la superficie de contacto.</p>
+                    <p>También estudiamos la entalpía y el equilibrio químico, procesos fundamentales para la digestión, la respiración, el pH de la sangre y la actividad de las enzimas.</p>
+                    <p>Comprendimos que una vida saludable depende del correcto funcionamiento de estas reacciones en nuestro organismo.</p>
+                </div>
+
+                <!-- Burbuja 6 -->
+                <div id="digital" class="tab-content">
+                    <h2>Taller de Cultura Digital</h2>
+                    <p>Esta materia apoyó la creación del podcast para promover una visión integral de la salud.</p>
+                    <p>Además, utilizamos herramientas digitales para investigar, organizar información y comunicarla de forma clara y responsable.</p>
+                </div>
+
+                <!-- Burbuja 7 -->
+                <div id="sociales" class="tab-content">
+                    <h2>Ciencias Sociales III</h2>
+                    <p>Estudiamos los derechos humanos relacionados con la alimentación, la salud y el bienestar.</p>
+                    <p>El artículo 4° de la Constitución Mexicana reconoce el derecho a una alimentación nutritiva, suficiente y de calidad.</p>
+                    <p>El artículo 123 protege los derechos de los trabajadores, garantizando condiciones laborales justas, seguridad social y acceso a servicios médicos.</p>
+                    <p>También analizamos la importancia de fortalecer programas sociales, generar empleos y promover hábitos saludables para mejorar la calidad de vida de todas las personas.</p>
+                </div>
+
+                <!-- Burbuja 8 -->
+                <div id="actividades" class="tab-content">
+                    <h2>Capítulo 2. Actividades para una Vida Saludable</h2>
+                    <p>Durante la <strong>Jornada de la Salud</strong> se realizaron diversas actividades para promover hábitos saludables y fortalecer la convivencia entre la comunidad escolar.</p>
+                    <h3>📅 24 de junio</h3>
+                    <p>Se llevó a cabo una <strong>cooperativa saludable</strong> en la que participaron los grupos <strong>401 al 406</strong>. Los estudiantes prepararon y ofrecieron frutas picadas como <strong>piña, sandía, melón y jícama</strong>, fomentando el consumo de alimentos nutritivos.</p>
+                    <h3>🎭 25 de junio</h3>
+                    <p>Se presentó una <strong>obra de teatro</strong> dirigida a niños de preescolar y primaria con el propósito de enseñarles la importancia de llevar un estilo de vida saludable.</p>
+                    <h3>🏃 26 de junio</h3>
+                    <p>Finalmente, se realizó una <strong>carrera alrededor de la escuela</strong>, en la que los estudiantes participaron utilizando las camisetas que diseñamos en la materia de <strong>Pensamiento Literario</strong>.</p>
+                </div>
+<div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+
+    <div style="text-align: center;">
+        <h3>23 de junio</h3>
+        <video width="400" controls>
+            <source src="videos/23dejunio.mp4" type="video/mp4">
+            Tu navegador no soporta el video.
+        </video>
+    </div>
+
+    <div style="text-align: center;">
+        <h3>24 de junio</h3>
+        <video width="400" controls>
+            <source src="videos/24dejunio.mp4" type="video/mp4">
+            Tu navegador no soporta el video.
+        </video>
+    </div>
+
+</div>
+
+               <div id="actividades" class="tab-content">
+                        <h2>Capítulo 2. Actividades para una Vida Saludable</h2>
+                        <p>Durante la Jornada de la Salud se realizaron diversas actividades.</p>
+                    </div>
+
+                    <div id="podcast1" class="tab-content">
+                        <h2 style="text-align: center;">🎙️ Podcast Episodio 1</h2>
+                        <div style="text-align:center;">
+    <video width="800" controls>
+        <source src="videos/Podcast1.mp4" type="video/mp4">
+        Tu navegador no soporta el video.
+    </video>
+</div>
+                    </div>
+
+                    <div id="podcast2" class="tab-content">
+                        <div style="text-align:center;">
+    <video width="800" controls>
+        <source src="videos/Podcast2.mp4" type="video/mp4">
+        Tu navegador no soporta el video.
+    </video>
+</div>
+                    </div>
+
+                <!-- Burbuja 9 -->
+                <div id="conclusion" class="tab-content">
+                    <h2>Conclusión</h2>
+                    <p>Aprendimos que la salud se construye día a día mediante nuestros hábitos y decisiones.</p>
+                    <p>Esperamos que la información compartida motive a más personas a cuidar su cuerpo, su mente y su entorno.</p>
+                    <h3 style="color: #3498db; text-align: center; margin: 30px 0;">¡Muchas gracias por escucharnos!</h3>
+                </div>
+
+            </div> <!-- Cierre de la card-container -->
+
+            <!-- SECCIÓN EXTRA DE IMÁGENES -->
+            <div class="burbuja-animada" style="overflow-x: auto;">
+                <div style="display: flex; flex-direction: row; justify-content: center; gap: 20px; min-width: max-content;">
+                    <img src="descarga/WhatsApp Image 2026-07-07 at 3.04.59 PM.jpeg" alt="Evidencia 1" style="width: 300px; height: auto; border-radius: 12px;">
+                    <img src="descarga/WhatsApp Image 2026-07-07 at 3.04.59 PM (1).jpeg" alt="Evidencia 2" style="width: 300px; height: auto; border-radius: 12px;">
+                    <img src="descarga/WhatsApp Image 2026-07-07 at 3.04.59 PM (2).jpeg" alt="Evidencia 3" style="width: 300px; height: auto; border-radius: 12px;">
+                </div>
+            </div>
+
+            <!-- IMAGEN DECORATIVA -->
+            <div style="text-align:center; margin: 30px auto;">
+                <img src="descarga/WhatsApp Image 2026-07-07 at 2.47.17 PM.jpeg" alt="Imagen Decorativa Final" width="500" style="border-radius: 20px; max-width:100%;">
+            </div>
+
+        </div> <!-- CIERRE CONTAINER -->
+
+        <footer>
+            🌱 Cuidar el planeta es cuidar nuestra vida 🌱
+        </footer>
+    </div> <!-- CIERRE CONTENIDO-PRINCIPAL -->
+
+</body>
+</html>
